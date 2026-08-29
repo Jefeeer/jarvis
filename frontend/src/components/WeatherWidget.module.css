@@ -1,0 +1,31 @@
+.top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wicon {
+  color: var(--cyan);
+  filter: drop-shadow(0 0 6px var(--cyan-glow));
+}
+
+.temp {
+  font-family: var(--mono);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.loc {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 3px;
+}
+
+.cond {
+  font-size: 13px;
+  color: var(--cyan);
+  text-transform: capitalize;
+}

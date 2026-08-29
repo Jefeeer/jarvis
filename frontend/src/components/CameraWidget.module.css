@@ -1,0 +1,67 @@
+.stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: #05080e;
+  border: 1px solid var(--cyan-border);
+  border-radius: 6px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* mirror like a webcam */
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-align: center;
+}
+
+.live {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--red);
+  text-shadow: 0 0 6px var(--red);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 7px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--cyan);
+  background: var(--cyan-glow);
+  border: 1px solid var(--cyan-border-strong);
+  border-radius: 5px;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.btn:hover:not(:disabled) {
+  background: rgba(29, 233, 255, 0.18);
+  box-shadow: 0 0 10px var(--cyan-glow);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

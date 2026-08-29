@@ -1,0 +1,51 @@
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.label {
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.detail {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  height: 6px;
+  background: rgba(29, 233, 255, 0.08);
+  border: 1px solid var(--cyan-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+
+.cyan {
+  background: linear-gradient(90deg, rgba(29, 233, 255, 0.5), var(--cyan));
+  box-shadow: 0 0 8px var(--cyan-glow);
+}
+.amber {
+  background: linear-gradient(90deg, rgba(255, 157, 47, 0.5), var(--amber));
+  box-shadow: 0 0 8px rgba(255, 157, 47, 0.25);
+}
+.red {
+  background: linear-gradient(90deg, rgba(255, 77, 94, 0.5), var(--red));
+  box-shadow: 0 0 8px rgba(255, 77, 94, 0.3);
+}

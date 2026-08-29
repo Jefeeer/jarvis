@@ -1,0 +1,156 @@
+.app {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 320px 1fr 380px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'header header header'
+    'left   center right';
+  gap: 12px;
+  padding: 12px;
+}
+
+.col {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.left {
+  grid-area: left;
+}
+.right {
+  grid-area: right;
+  overflow: hidden; /* ConversationPanel manages its own scroll */
+}
+
+.center {
+  grid-area: center;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px;
+}
+
+.coreLabel {
+  font-family: var(--mono);
+  font-size: 22px;
+  letter-spacing: 8px;
+  color: var(--core-gold);
+  text-shadow: 0 0 18px rgba(255, 157, 47, 0.5);
+  margin-top: -6px;
+}
+
+.coreStatus {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+}
+.coreStatus[data-state='listening'] {
+  color: var(--cyan);
+}
+.coreStatus[data-state='thinking'] {
+  color: var(--core-amber);
+}
+.coreStatus[data-state='speaking'] {
+  color: var(--core-gold);
+}
+.coreStatus[data-state='offline'] {
+  color: var(--text-faint);
+}
+.coreStatus[data-state='error'] {
+  color: var(--red);
+}
+
+.voiceToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid var(--cyan-border);
+  border-radius: 5px;
+  padding: 5px 10px;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.voiceToggle:hover {
+  color: var(--cyan);
+  background: var(--cyan-glow);
+}
+
+/* ---- Tablet: two columns, conversation moves under, widgets reflow ---- */
+@media (max-width: 1024px) {
+  .app {
+    grid-template-columns: 300px 1fr;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      'header header'
+      'center center'
+      'left   right';
+  }
+  .center {
+    padding: 20px 12px;
+  }
+  .left {
+    flex-direction: row;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .left > * {
+    flex: 1 1 45%;
+  }
+}
+
+/* ---- Mobile: single column stack ---- */
+@media (max-width: 768px) {
+  .app {
+    height: auto;
+    min-height: 100vh;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      'header'
+      'center'
+      'right'
+      'left';
+  }
+  body {
+    overflow: auto;
+  }
+  .col {
+    overflow: visible;
+  }
+  .left {
+    flex-direction: column;
+  }
+  .left > * {
+    flex: initial;
+  }
+  .right {
+    height: 70vh;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 8px;
+    gap: 8px;
+  }
+  .coreLabel {
+    letter-spacing: 5px;
+    font-size: 18px;
+  }
+}

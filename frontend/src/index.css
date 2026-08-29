@@ -1,0 +1,107 @@
+:root {
+  /* Dark sci-fi command room palette */
+  --bg: #050507;
+  --panel: #0a0f1a;
+  --panel-2: #0c1424;
+  --cyan: #1de9ff;
+  --cyan-dim: rgba(29, 233, 255, 0.55);
+  --cyan-border: rgba(29, 233, 255, 0.18);
+  --cyan-border-strong: rgba(29, 233, 255, 0.4);
+  --cyan-glow: rgba(29, 233, 255, 0.12);
+  --text: #cfe6ee;
+  --text-dim: #7c93a3;
+  --text-faint: #4a5a68;
+  --green: #37f6a0;
+  --amber: #ff9d2f;
+  --red: #ff4d5e;
+
+  /* Core (center only) warm palette — from docs/CORE-VISUAL.md */
+  --core-hot: #fff7e6;
+  --core-gold: #ffd27f;
+  --core-amber: #ff9d2f;
+  --core-orange: #ff6a00;
+  --core-ember: #c2410c;
+
+  --mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Mono', ui-monospace, Consolas,
+    'Courier New', monospace;
+  --sans: 'Segoe UI', system-ui, Roboto, sans-serif;
+
+  color-scheme: dark;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background:
+    radial-gradient(
+      1200px 800px at 50% 40%,
+      rgba(29, 233, 255, 0.04),
+      transparent 60%
+    ),
+    var(--bg);
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cyan-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Shared "HUD panel" chrome */
+.panel {
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--cyan-border);
+  border-radius: 8px;
+  position: relative;
+}
+
+.panel-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
